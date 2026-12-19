@@ -1,0 +1,26 @@
+# Netlify response headers. Pages, site.css and site.js have no rule: Netlify
+# then lets browsers keep a copy but check it on every visit, so a new version
+# shows at once.
+
+# Never change under the same name.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/js/photoswipe*
+  Cache-Control: public, max-age=31536000, immutable
+/css/photoswipe.css
+  Cache-Control: public, max-age=31536000, immutable
+
+# Photos and plans: 30 days. Give a replaced image a new file name.
+/img/*
+  Cache-Control: public, max-age=2592000
+/projekti/*/*.webp
+  Cache-Control: public, max-age=2592000
+/projekti/*/*.svg
+  Cache-Control: public, max-age=2592000
+
+# The two hashes allow the short scripts in each page's <head>: the theme script
+# and the speculation rules. Edit one and the browser's console shows its new hash.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-IPVV2FMI9DPrQb6UDU9G7g1g9qKgmh4EzLSPjlxAVgc=' 'sha256-eQjKiCWul2UAr/SEDJhhvsrSfqWTjNsVZdcBWRDP2uw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'

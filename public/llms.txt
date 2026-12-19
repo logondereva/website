@@ -1,0 +1,36 @@
+# EVA Studio
+
+> Prostorsko načrtovanje in prenova stanovanj ter delovnih prostorov, s poudarkom na funkciji, strukturi in uporabi.
+
+Spletna stran arhitektke Eve Logonder iz Ljubljane. Strani so v slovenščini, z angleškim povzetkom na prvi strani.
+
+- Arhitektka: Eva Logonder, MA Architecture / UL FA, 7 let izkušenj
+- Lokacija: Ljubljana, Slovenija
+- E-pošta: info@evastudio.si
+
+In English: Renovation and spatial planning for residential and workplace environments, focused on function, structure and long-term use. Focus on clarity, function and technical logic. Each project begins with an understanding of the space and ends with a solution designed to suit the user.
+
+## Projekti
+
+Vsaka stran prikazuje obstoječi in novi tloris; A01, S01 in R01 imajo tudi fotografije.
+
+- [A01](https://evastudio.si/projekti/a01/): Investicija / Prenova, 30 m², zaključeno
+- [W01](https://evastudio.si/projekti/w01/): Poslovni prostori / Načrtovanje, 105 m², zaključeno
+- [S01](https://evastudio.si/projekti/s01/): Družbeni prostor / Revitalizacija, 60 m², zaključeno
+- [A02](https://evastudio.si/projekti/a02/): Dvostanovanjska zasnova / Projektiranje, 240 m², zaključeno
+- [A03](https://evastudio.si/projekti/a03/): Etaža / Prenova, 80 m², v delu
+- [A04](https://evastudio.si/projekti/a04/): Stanovanje / Prenova, 56 m², v delu
+- [H02](https://evastudio.si/projekti/h02/): Novogradnja / Arhitektura interierja, 130 m², v delu
+- [R01](https://evastudio.si/projekti/r01/): Kopalnica / Prenova, 3 m², zaključeno
+- [A05](https://evastudio.si/projekti/a05/): Investicija / Prenova, 27 m², v delu
+
+Projekta brez svoje strani:
+
+- H01: Investicijski projekt / Interier, 800 m², zaključeno
+- H03: Stanovanjska hiša / Prenova in adaptacija, 390 m², v delu
+
+## Pristop
+
+1. Analiza: Razumevanje obstoječega stanja.
+2. Opredelitev: Jasna struktura prostora in uporabe.
+3. Izvedba: Nadzorovan in usklajen proces.

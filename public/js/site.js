@@ -8,9 +8,11 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)')
 // A short script in each page's <head> applies the remembered choice before
 // the first paint. This keeps the button and other open pages in step.
 const toggle = document.getElementById('theme-toggle')
+const barColor = document.querySelector('meta[name="theme-color"]')
 
 function applyTheme(dark) {
   root.classList.toggle('dark', dark)
+  barColor?.setAttribute('content', dark ? '#1c1c1a' : '#ffffff')
   toggle.setAttribute('aria-label', dark ? 'Vklopi svetli način' : 'Vklopi temni način')
 }
 
@@ -32,6 +34,8 @@ toggle.addEventListener('click', () => {
 addEventListener('storage', () => applyTheme(savedTheme()))
 // The Back button can bring a page back as it was before the theme changed.
 addEventListener('pageshow', (event) => event.persisted && applyTheme(savedTheme()))
+// So can a page the browser prepared in advance.
+document.addEventListener('prerenderingchange', () => applyTheme(savedTheme()))
 
 // MOBILE MENU
 const hbg = document.getElementById('hbg')

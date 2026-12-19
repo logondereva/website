@@ -626,8 +626,9 @@ footer {
 .dark .p-meta, .dark .p-meta div { border-color: var(--border); }
 .dark .p-meta dt { color: var(--text-secondary); }
 
-/* Before / after plans. --w and --h are the size of the drawing. */
-.plan { max-width: calc(75vh * var(--w) / var(--h)); margin: 0 auto; }
+/* Before / after plans. --w and --h are the size of the drawing. The drawing and
+   its caption are capped and centred; a title stays at the section's edge. */
+.plan-stage, .plan figcaption { max-width: calc(75vh * var(--w) / var(--h)); margin-left: auto; margin-right: auto; }
 .plan + .plan { margin-top: 100px; }
 .plan-title { font-size: 18px; font-weight: 400; letter-spacing: -0.01em; margin-bottom: 24px; }
 .plan-stage { position: relative; background: var(--bg, #fff); transition: background 0.4s; }
