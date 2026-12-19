@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eva Logonder | Arhitekturni Studio Ljubljana</title>
+<meta name="google-site-verification" content="mVQYMLRxAOCQZe7qwNEKE29kNFbRYtRj99PTCyau5Zo" />
+<meta name="description" content="Eva Logonder, arhitektka v Ljubljani. Prostorsko načrtovanje in prenova stanovanj ter poslovnih prostorov. MA Architecture, UL FA, 7 let izkušenj.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Eva Logonder">
+
+<!-- Open Graph (how your site looks when shared on social media) -->
+<meta property="og:title" content="Eva Logonder | Arhitekturni Studio Ljubljana">
+<meta property="og:description" content="Prostorsko načrtovanje in prenova v Ljubljani. Focus on clarity, function and technical logic.">
+<meta property="og:image" content="eva-black.jpg">
+<meta property="og:type" content="website">
+
+<!-- Google / Search appearance -->
+<link rel="canonical" href="https://evastudio.si/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #111;
+  --gray: #777;
+  --light: #F2F2F2;
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'Inter', sans-serif;
+  --max: 1100px;
+  --m: 40px;
+}
+
+/* GLOBAL SPACING SYSTEM */
+/* section spacing: 160px | inner: 24 / 32 / 48px */
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  color: #111;
+  background: #fff;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 24px var(--m);
+  background: rgba(255,255,255,0.97);
+  border-bottom: 1px solid var(--light);
+}
+
+.nav-logo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+}
+.nav-logo-name {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #111;
+  font-weight: 500;
+}
+.nav-logo-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #777;
+  font-weight: 400;
+}
+
+.nav-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-square {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #aaa;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s;
+}
+.nav-square:hover { border-color: #111; background: transparent !important; }
+
+/* DARK MODE */
+body.dark {
+  --bg: #1c1c1a;
+  --text: #e8e6e0;
+  --text-secondary: #888;
+  --text-light: #555;
+  --border: #2e2e2c;
+  --border-dark: #444;
+  --surface: #242422;
+  --contact-bg: #161614;
+}
+
+body { background: var(--bg, #fff); color: var(--text, #111); transition: background 0.4s, color 0.4s; }
+
+body.dark { background: var(--bg); color: var(--text); }
+body.dark nav { background: var(--bg); border-bottom-color: var(--border); }
+body.dark .nav-logo-name { color: var(--text); }
+body.dark .nav-logo-sub { color: var(--text-secondary); }
+body.dark .nav-links a { color: var(--text-secondary); }
+body.dark .nav-links a:hover { color: var(--text); }
+body.dark .nav-square { border-color: var(--text-secondary); }
+body.dark .hbg span { background: var(--text); }
+body.dark .mob-nav { background: var(--bg); border-left-color: var(--border); }
+body.dark .mob-nav a { color: var(--text-secondary); }
+body.dark .mob-close { color: var(--text-secondary); }
+
+body.dark .h1 { color: var(--text); }
+body.dark .hero-body { color: var(--text-secondary); }
+body.dark .h2-en { color: var(--text-light); }
+body.dark .hero-en-body { color: var(--text-secondary); }
+body.dark .hero-divider { border-top-color: var(--border); }
+
+body.dark .section { border-top-color: var(--border); }
+body.dark .lbl { color: var(--text-secondary); }
+
+body.dark .proj-row { border-bottom-color: var(--border); }
+body.dark .proj-row:first-of-type { border-top-color: var(--border); }
+body.dark .proj-row:hover { background: var(--surface); }
+body.dark .proj-id { color: var(--text); }
+body.dark .proj-size { color: var(--text-secondary); }
+body.dark .proj-desc { color: var(--text-light); }
+body.dark .proj-status { color: var(--text-secondary); }
+
+body.dark .proc-col { border-right-color: var(--border); border-bottom-color: var(--border); }
+body.dark .proc-n { color: var(--text); }
+body.dark .proc-t { color: var(--text); }
+body.dark .proc-d { color: var(--text-secondary); }
+
+body.dark #manifest { border-top-color: var(--border); }
+body.dark .manifest p { color: var(--text); }
+body.dark .manifest-credit { color: var(--text-secondary); }
+body.dark .manifest-credit span { color: var(--text-secondary); }
+
+body.dark #info { border-top-color: var(--border); }
+body.dark .info-name { color: var(--text); }
+body.dark .info-rows { border-top-color: var(--border); }
+body.dark .info-item { color: var(--text-secondary); border-bottom-color: var(--border); }
+body.dark .info-bio-sl { color: var(--text); }
+body.dark .info-bio-en { color: var(--text-secondary); }
+body.dark .info-divider { border-top-color: var(--border-dark); }
+body.dark .info-right { background: var(--surface); }
+body.dark .info-right span { color: var(--text-secondary); }
+
+body.dark #contact { background: var(--contact-bg); }
+body.dark .contact-h { color: var(--text); }
+body.dark .c-row { border-bottom-color: var(--border-dark); }
+body.dark .c-row:first-of-type { border-top-color: var(--border-dark); }
+body.dark .c-val { color: var(--text); }
+body.dark .c-key { color: var(--text-secondary); }
+body.dark .contact-tag { color: var(--text-secondary); }
+body.dark .contact-tag:hover { color: var(--text); }
+
+body.dark footer { border-top-color: var(--border); background: var(--bg); }
+body.dark footer span { color: var(--text-secondary); }
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  justify-content: flex-end;
+}
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #777;
+  transition: color 0.15s;
+}
+.nav-links a:hover { color: #111; }
+
+.hbg {
+  display: none;
+  position: relative;
+  right: auto;
+  top: auto;
+  transform: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 12px;
+  margin: -12px;
+  z-index: 10;
+}
+.hbg span { width: 20px; height: 1px; background: #111; display: block; }
+
+.mob-nav {
+  display: block;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 30%;
+  min-width: 200px;
+  background: #fff;
+  z-index: 200;
+  padding: 80px 28px 40px;
+  border-left: 1px solid #e8e8e8;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mob-nav.open { transform: translateX(0); }
+
+.mob-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 199;
+}
+.mob-backdrop.open { display: block; }
+
+.mob-nav a {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #777;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.mob-nav a:hover { color: #111; }
+
+.mob-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  color: #777;
+  font-family: var(--mono);
+  letter-spacing: 0.05em;
+}
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--m); }
+
+/* LABELS */
+.lbl {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-bottom: 60px;
+}
+
+/* HERO */
+
+.h1 {
+  font-size: 77px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+.hero-body {
+  font-size: 16px;
+  color: #777;
+  max-width: 420px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  margin-bottom: 72px;
+}
+
+.hero-divider { border: none; border-top: 1px solid var(--light); width: 32px; margin-bottom: 48px; }
+
+.h2-en {
+  font-size: 32px;
+  font-weight: 400;
+  color: #B0B0B0;
+  margin-bottom: 12px;
+  line-height: 1.15;
+}
+
+.hero-en-body {
+  font-size: 14px;
+  color: #B0B0B0;
+  max-width: 420px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+
+/* SECTIONS */
+.section { padding: 160px 0; border-top: 1px solid var(--light); scroll-margin-top: 70px; }
+#hero { padding: 160px 0 120px; scroll-margin-top: 0; }
+#manifest { padding: 160px 0; border-top: 1px solid var(--light); scroll-margin-top: 70px; }
+#info { padding: 0; border-top: 1px solid var(--light); scroll-margin-top: 70px; }
+#contact { padding: 160px 0; border-top: none; background: #f2f1ee; scroll-margin-top: 70px; }
+
+/* PROJEKTI */
+.proj-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 1fr 120px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid #F2F2F2;
+  gap: 0;
+}
+.proj-row:first-of-type { border-top: 1px solid #F2F2F2; }
+.proj-row:hover { background: #FAFAFA; }
+
+.proj-id {
+  font-size: 17px;
+  font-weight: 500;
+  color: #111;
+  letter-spacing: 0;
+}
+.proj-size {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: #777;
+  text-align: center;
+}
+.proj-desc {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: #B0B0B0;
+  text-align: right;
+  white-space: nowrap;
+  padding-right: 24px;
+}
+.proj-status {
+  font-size: 13px;
+  color: #777;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* PRISTOP */
+.proc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 0;
+}
+
+.proc-col {
+  padding: 48px 48px 48px 0;
+  border-right: 1px solid var(--light);
+}
+.proc-col:last-child { border-right: none; padding-right: 0; padding-left: 48px; }
+.proc-col:nth-child(2) { padding-left: 48px; }
+
+.proc-n {
+  font-family: var(--mono);
+  font-size: 80px;
+  font-weight: 400;
+  color: #111;
+  display: block;
+  margin-bottom: 32px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.proc-t {
+  font-size: 18px;
+  font-weight: 400;
+  color: #111;
+  display: block;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+.proc-d {
+  font-size: 13px;
+  color: #777;
+  line-height: 1.7;
+}
+
+/* MANIFEST */
+
+.manifest { max-width: 520px; }
+
+.manifest p {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 2.5;
+  color: #111;
+  margin-bottom: 0;
+}
+
+.manifest-credit {
+  margin-top: 60px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #B0B0B0;
+}
+/* INFO */
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 780px;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--m);
+}
+
+.info-left {
+  padding: 60px 60px 60px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.info-name {
+  font-size: 28px;
+  font-weight: 500;
+  color: #111;
+  margin-bottom: 28px;
+  margin-top: 0;
+}
+
+.info-rows {
+  border-top: 1px solid var(--light);
+  margin-bottom: 36px;
+}
+
+.info-item {
+  font-size: 13px;
+  color: #777;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--light);
+}
+
+.info-bio-sl {
+  font-size: 14px;
+  color: #111;
+  line-height: 1.75;
+  margin-bottom: 32px;
+  max-width: 360px;
+}
+
+.info-divider {
+  border: none;
+  border-top: 1px solid #F2F2F2;
+  width: 24px;
+  margin-bottom: 32px;
+}
+
+.info-bio-en {
+  font-size: 13px;
+  color: #777;
+  line-height: 1.75;
+  max-width: 360px;
+}
+
+.info-right {
+  background: #e8e8e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 780px;
+  position: relative;
+  overflow: hidden;
+}
+
+.info-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .info-right {
+    height: 400px;
+    min-height: unset;
+    width: 100%;
+  }
+}
+
+/* KONTAKT */
+
+.contact-h {
+  font-size: 52px;
+  font-weight: 400;
+  color: #111;
+  line-height: 1.1;
+  margin-bottom: 48px;
+  margin-top: 48px;
+}
+
+.contact-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 40px;
+  align-items: center;
+}
+
+.c-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid #bbb;
+  max-width: 520px;
+}
+.c-row:first-of-type { border-top: 1px solid #bbb; }
+
+.c-val { font-size: 14px; color: #555; text-decoration: none; }
+.c-val:hover { color: #111; }
+.c-key { font-size: 13px; color: #777; text-align: right; }
+
+.contact-right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.contact-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #777;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.contact-tag:hover { color: #111; }
+
+footer {
+  border-top: 1px solid var(--light);
+  padding: 40px var(--m);
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #777;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  :root { --m: 20px; }
+  nav { grid-template-columns: 1fr auto; position: fixed; }
+  .nav-center { display: none; }
+  .nav-links { display: none; }
+  .hbg { display: flex; }
+
+  #hero { padding: 120px 0 80px; }
+  .h1 { font-size: 44px; }
+  .h2-en { font-size: 24px; }
+  .section, #manifest, #contact { padding: 100px 0; }
+
+  .proj-row {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    row-gap: 3px;
+    column-gap: 12px;
+    padding: 9px 0;
+  }
+  .proj-id { grid-column: 1; grid-row: 1; }
+  .proj-size { grid-column: 2; grid-row: 1; text-align: right; }
+  .proj-desc {
+    grid-column: 1;
+    grid-row: 2;
+    text-align: left;
+    white-space: normal;
+    font-size: 11px;
+    letter-spacing: -0.02em;
+    color: #999;
+  }
+  .proj-status { grid-column: 2; grid-row: 2; text-align: right; white-space: nowrap; }
+
+  .proc-grid { grid-template-columns: 1fr; }
+  .proc-col { border-right: none; border-bottom: 1px solid var(--light); padding: 32px 0; }
+  .proc-col:last-child { border-bottom: none; padding-left: 0; }
+  .proc-col:nth-child(2) { padding-left: 0; }
+
+  .info-grid { grid-template-columns: 1fr; padding: 0; }
+  .info-left { padding: 60px var(--m); }
+  .info-right { min-height: 680px; }
+
+  .contact-body { grid-template-columns: 1fr; gap: 40px; }
+  .c-row { max-width: 100%; }
+  .contact-h { font-size: 36px; }
+
+  .manifest p {
+    font-size: 22px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+  }
+  .manifest-credit { display: flex; flex-direction: column; gap: 2px; }
+  footer { flex-direction: column; gap: 6px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">
+    <span class="nav-logo-name">EVA Studio</span>
+    <span class="nav-logo-sub">Prostorsko načrtovanje in prenova</span>
+  </a>
+  <div class="nav-center">
+    <button class="nav-square" id="theme-toggle" aria-label="Toggle dark mode"></button>
+  </div>
+  <div class="nav-links">
+    <a href="#projekti">Projekti</a>
+    <a href="#pristop">Pristop</a>
+    <a href="#manifest">Manifest</a>
+    <a href="#info">Info</a>
+    <a href="#contact">Kontakt</a>
+  </div>
+  <button class="hbg" id="hbg"><span></span><span></span></button>
+</nav>
+
+<div class="mob-backdrop" id="mob-backdrop"></div>
+<div class="mob-nav" id="mob">
+  <button class="mob-close" id="mc">✕</button>
+  <a href="#projekti" class="ml">Projekti</a>
+  <a href="#pristop" class="ml">Pristop</a>
+  <a href="#manifest" class="ml">Manifest</a>
+  <a href="#info" class="ml">Info</a>
+  <a href="#contact" class="ml">Kontakt</a>
+</div>
+
+<section id="hero">
+  <div class="wrap">
+    <p class="lbl">EVA Studio / Ljubljana</p>
+    <h1 class="h1">Jasna zasnova.<br>Premišljena izvedba.</h1>
+    <p class="hero-body">Prostorsko načrtovanje in prenova stanovanj ter delovnih prostorov, s poudarkom na funkciji, strukturi in uporabi.</p>
+    <hr class="hero-divider">
+    <p class="h2-en">Clear Design.<br>Thoughtful Execution.</p>
+    <p class="hero-en-body">Renovation and spatial planning for residential and workplace environments, focused on function, structure and long-term use.</p>
+  </div>
+</section>
+
+<section class="section" id="projekti">
+  <div class="wrap">
+    <p class="lbl">Projekti</p>
+    <div class="proj-row"><span class="proj-id">A01</span><span class="proj-size">30m2</span><span class="proj-desc">Investicija / Prenova</span><span class="proj-status">Zaključeno</span></div>
+    <div class="proj-row"><span class="proj-id">W01</span><span class="proj-size">105m2</span><span class="proj-desc">Poslovni prostori / Načrtovanje</span><span class="proj-status">Zaključeno</span></div>
+    <div class="proj-row"><span class="proj-id">S01</span><span class="proj-size">60m2</span><span class="proj-desc">Družbeni prostor / Revitalizacija</span><span class="proj-status">Zaključeno</span></div>
+    <div class="proj-row"><span class="proj-id">H01</span><span class="proj-size">800m2</span><span class="proj-desc">Investicijski projekt / Interier</span><span class="proj-status">Zaključeno</span></div>
+    <div class="proj-row"><span class="proj-id">A02</span><span class="proj-size">240m2</span><span class="proj-desc">Dvostanovanjska zasnova / Projektiranje</span><span class="proj-status">V Delu</span></div>
+    <div class="proj-row"><span class="proj-id">A03</span><span class="proj-size">80m2</span><span class="proj-desc">Etaža / Prenova</span><span class="proj-status">V Delu</span></div>
+    <div class="proj-row"><span class="proj-id">A04</span><span class="proj-size">56m2</span><span class="proj-desc">Stanovanje / Prenova</span><span class="proj-status">V Delu</span></div>
+    <div class="proj-row"><span class="proj-id">H02</span><span class="proj-size">130m2</span><span class="proj-desc">Novogradnja / Arhitektura interierja</span><span class="proj-status">V Delu</span></div>
+    <div class="proj-row"><span class="proj-id">H03</span><span class="proj-size">390m2</span><span class="proj-desc">Stanovanjska hiša / Prenova in adaptacija</span><span class="proj-status">V Delu</span></div>
+  </div>
+</section>
+
+<section class="section" id="pristop">
+  <div class="wrap">
+    <p class="lbl">Pristop</p>
+    <div class="proc-grid">
+      <div class="proc-col">
+        <span class="proc-n">01</span>
+        <span class="proc-t">Analiza</span>
+        <span class="proc-d">Razumevanje obstoječega stanja.</span>
+      </div>
+      <div class="proc-col">
+        <span class="proc-n">02</span>
+        <span class="proc-t">Opredelitev</span>
+        <span class="proc-d">Jasna struktura prostora in uporabe.</span>
+      </div>
+      <div class="proc-col">
+        <span class="proc-n">03</span>
+        <span class="proc-t">Izvedba</span>
+        <span class="proc-d">Nadzorovan in usklajen proces.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="manifest">
+  <div class="wrap">
+    <p class="lbl">Manifest</p>
+    <div class="manifest">
+      <p>Prostor oblikuje njegova uporaba.</p>
+      <p>Arhitektura se razvija skozi čas.</p>
+      <p>Uporaba ima prednost pred pojavnostjo.</p>
+      <p>Prostor mora dopuščati spremembo.</p>
+      <p>Obstoječe je dovolj.</p>
+      <p>Prostor mora uporabniku omogočiti nadzor.</p>
+      <p>Arhitektura je sistem za življenje.</p>
+    </div>
+    <p class="manifest-credit"><span>Eva Logonder, </span><span>Manifest interakcijske arhitekture, 2018</span></p>
+  </div>
+</section>
+
+<section id="info">
+  <div class="info-grid">
+    <div class="info-left">
+      <p class="lbl">Info</p>
+      <h2 class="info-name">Eva Logonder</h2>
+      <div class="info-rows">
+        <div class="info-item">MA Architecture / UL FA</div>
+        <div class="info-item">7 let izkušenj</div>
+        <div class="info-item">Ljubljana, Slovenija</div>
+      </div>
+      <p class="info-bio-sl">Poudarek na jasnosti, funkciji in tehnični logiki. Vsak projekt se začne z razumevanjem prostora in konča z rešitvijo, ki je zasnovana po meri uporabnika.</p>
+      <hr class="info-divider">
+      <p class="info-bio-en">Focus on clarity, function and technical logic. Each project begins with an understanding of the space and ends with a solution designed to suit the user.</p>
+    </div>
+    <div class="info-right">
+  <img 
+    src="eva-black.jpg" 
+    alt="Eva Logonder" 
+    class="info-photo"
+  >
+</div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2 class="contact-h">Začnimo<br>pogovor.</h2>
+    <div class="contact-body">
+      <div class="contact-left">
+        <div class="c-row"><span class="c-val"><a href="mailto:info@evastudio.si" style="color:#555; text-decoration:none;">info@evastudio.si</a></span><span class="c-key">E-pošta</span></div>
+        <div class="c-row"><span class="c-val">Ljubljana, Slovenija</span><span class="c-key">Lokacija</span></div>
+      </div>
+      <div class="contact-right">
+        <a class="contact-tag" href="mailto:info@evastudio.si?subject=Novo%20sodelovanje&body=Tip%20projekta:%0A%0AVelikost%20(m2):%0A%0ALokacija:%0A%0AČasovnica:%0A%0A%0AKratek%20opis:%0A">Novo sodelovanje</a>
+        <a class="contact-tag" href="mailto:info@evastudio.si?subject=Konzultacija&body=Tip%20problema:%0A%0ALokacija:%0A%0A%0AKratek%20opis:%0A">Konzultacije</a>
+        <a class="contact-tag" href="mailto:info@evastudio.si?subject=Povpraševanje&body=Sporočilo:%0A">Povpraševanja</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>EVA Studio © 2024</span>
+  <span>evastudio.si</span>
+</footer>
+
+<script>
+  const hbg = document.getElementById('hbg');
+  const mob = document.getElementById('mob');
+  const backdrop = document.getElementById('mob-backdrop');
+
+  function openMenu() { mob.classList.add('open'); backdrop.classList.add('open'); }
+  function closeMenu() { mob.classList.remove('open'); backdrop.classList.remove('open'); }
+
+  document.getElementById('mc').addEventListener('click', closeMenu);
+  hbg.addEventListener('click', openMenu);
+  backdrop.addEventListener('click', closeMenu);
+  document.querySelectorAll('.ml').forEach(a => a.addEventListener('click', closeMenu));
+
+  const toggle = document.getElementById('theme-toggle');
+  toggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    toggle.style.background = 'transparent';
+  });
+</script>
+</body>
+</html>
