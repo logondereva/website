@@ -155,7 +155,7 @@ body { background: var(--bg, #fff); color: var(--text, #111); transition: backgr
 .dark .hbg span { background: var(--text); }
 .dark .mob-nav { background: var(--bg); border-left-color: var(--border); }
 .dark .mob-nav a { color: var(--text-secondary); }
-.dark .mob-close { color: var(--text-secondary); }
+.dark .mob-close { color: var(--text); }
 
 .dark .h1 { color: var(--text); }
 .dark .hero-body { color: var(--text-secondary); }
@@ -277,19 +277,31 @@ body { background: var(--bg, #fff); color: var(--text, #111); transition: backgr
 .mob-nav a:hover { color: #111; }
 .dark .mob-nav a:hover { color: var(--text); }
 
+/* The menu button's two lines, crossed, in the same place. They replace the ✕
+   in the HTML, which shows only without this file. */
 .mob-close {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  padding: 10px;
+  top: 20px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
   background: none;
   border: none;
-  font-size: 14px;
+  font-size: 0;
   cursor: pointer;
-  color: #767676;
-  font-family: var(--mono);
-  letter-spacing: 0.05em;
+  color: #111;
 }
+.mob-close::before, .mob-close::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 0.5px);
+  left: calc(50% - 11px);
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.mob-close::after { transform: rotate(-45deg); }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--m); }
 

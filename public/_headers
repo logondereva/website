@@ -20,7 +20,8 @@
 
 # The two hashes allow the short scripts in each page's <head>: the theme script
 # and the speculation rules. Edit one and the browser's console shows its new hash.
+# frame-src is for the toolbar Netlify adds to deploy previews; the site has no frames.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-IPVV2FMI9DPrQb6UDU9G7g1g9qKgmh4EzLSPjlxAVgc=' 'sha256-eQjKiCWul2UAr/SEDJhhvsrSfqWTjNsVZdcBWRDP2uw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-IPVV2FMI9DPrQb6UDU9G7g1g9qKgmh4EzLSPjlxAVgc=' 'sha256-eQjKiCWul2UAr/SEDJhhvsrSfqWTjNsVZdcBWRDP2uw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://app.netlify.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
