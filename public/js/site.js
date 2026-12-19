@@ -61,17 +61,18 @@ hbg.addEventListener('click', () => {
 document.getElementById('mc').addEventListener('click', closeMenu)
 backdrop.addEventListener('click', closeMenu)
 mob.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)))
-mob.addEventListener('keydown', (event) => {
+document.addEventListener('keydown', (event) => {
+  if (!mob.classList.contains('open')) return
   if (event.key === 'Escape') closeMenu()
-  // Tab stays inside the open menu.
+  // Tab stays inside the open menu, also after a tap beside its links.
   if (event.key !== 'Tab') return
-  const last = menuItems.length - 1
+  event.preventDefault()
   const at = menuItems.indexOf(document.activeElement)
-  if (event.shiftKey ? at === 0 : at === last) {
-    event.preventDefault()
-    menuItems[event.shiftKey ? last : 0].focus()
-  }
+  const next = event.shiftKey ? at - 1 : at + 1
+  menuItems.at(next < 0 ? -1 : next % menuItems.length).focus()
 })
+// The wide layout has no menu button, so no open menu either.
+matchMedia('(min-width: 769px)').addEventListener('change', (event) => event.matches && setMenu(false))
 
 // BEFORE / AFTER PLANS
 // The wipe plays once when a plan scrolls into view, then the line is the
@@ -130,27 +131,45 @@ for (const stage of document.querySelectorAll('.plan-stage')) {
     move(((event.clientX - box.left) / box.width) * 100)
   }
   let dragging = false
+  const grab = (event) => {
+    dragging = true
+    stage.stopPlay?.()
+    follow(event)
+  }
+  // Where a finger landed. It may be about to scroll or pinch the page, so the
+  // line waits for it to move sideways, or to lift again without moving.
+  let landed = null
+  const letGo = () => {
+    dragging = false
+    landed = null
+  }
   stage.addEventListener('pointerdown', (event) => {
     if (event.button !== 0 || !event.isPrimary) return
-    dragging = true
-    // A finger may be about to scroll the page, so wait for it to move sideways.
-    if (event.pointerType === 'touch') return
-    stage.stopPlay?.()
+    if (event.pointerType === 'touch') {
+      landed = event
+      return
+    }
     stage.setPointerCapture(event.pointerId)
-    follow(event)
+    grab(event)
   })
   stage.addEventListener('pointermove', (event) => {
-    if (!dragging || !event.isPrimary) return
-    stage.stopPlay?.()
-    follow(event)
+    if (!event.isPrimary) return
+    if (dragging) return follow(event)
+    if (!landed) return
+    const x = Math.abs(event.clientX - landed.clientX)
+    const y = Math.abs(event.clientY - landed.clientY)
+    if (x > 8 && x > y) grab(event)
+    else if (y > 8) letGo()
   })
   stage.addEventListener('pointerup', (event) => {
-    if (!dragging) return
-    dragging = false
-    stage.stopPlay?.()
-    follow(event)
+    if (event.isPrimary && (dragging || landed)) grab(event)
+    letGo()
   })
-  stage.addEventListener('pointercancel', () => (dragging = false))
+  stage.addEventListener('pointercancel', letGo)
+  // A second finger, anywhere, means a pinch.
+  document.addEventListener('pointerdown', (event) => event.isPrimary || letGo())
+  // Dragging past the edge must not select the text around the plan.
+  stage.addEventListener('mousedown', (event) => event.preventDefault())
   range.addEventListener('input', () => {
     stage.stopPlay?.()
     move(Number(range.value))
@@ -187,6 +206,15 @@ for (const gallery of document.querySelectorAll('.gallery')) {
         arrowPrevTitle: 'Prejšnja slika',
         arrowNextTitle: 'Naslednja slika',
         errorMsg: 'Slike ni bilo mogoče naložiti.',
+      })
+      lightbox.on('bindEvents', () => lightbox.pswp.element.setAttribute('aria-label', 'Fotografije projekta'))
+      // A mouse click zooms in or out. The second half of a double click would
+      // undo that at once, so it does nothing.
+      let lastClick = -1000
+      lightbox.on('imageClickAction', (event) => {
+        const now = performance.now()
+        if (now - lastClick < 400) event.preventDefault()
+        lastClick = now
       })
       // The Back button closes the photo instead of leaving the page.
       lightbox.on('beforeOpen', () => {

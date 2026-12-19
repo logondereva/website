@@ -33,7 +33,7 @@ H01 and H03 are on the homepage but have no page yet.
    The code, size, type and status also appear in the page's `<head>`.
 2. Plans: two SVG files with the same `viewBox`, so the walls line up.
    `--w` and `--h` on the `<figure>` are its width and height.
-3. Photos: WebP at 480, 800 and 1200 px wide, plus a `-full` file (2400 px on
+3. Photos: WebP at 320, 520, 800 and 1200 px wide, plus a `-full` file (2400 px on
    the long side) for fullscreen. `data-pswp-width` and `data-pswp-height` are
    the size of the `-full` file.
 4. Sharing image: `og.png`, 1200 x 630 px.
