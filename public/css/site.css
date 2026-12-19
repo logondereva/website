@@ -277,8 +277,8 @@ body { background: var(--bg, #fff); color: var(--text, #111); transition: backgr
 .mob-nav a:hover { color: #111; }
 .dark .mob-nav a:hover { color: var(--text); }
 
-/* The menu button's two lines, crossed, as wide as they are and in the same
-   place. They replace the ✕ in the HTML, which shows only without this file. */
+/* The menu button's two lines, crossed, in the same place. They replace the ✕
+   in the HTML, which shows only without this file. */
 .mob-close {
   position: absolute;
   top: 20px;
@@ -295,8 +295,8 @@ body { background: var(--bg, #fff); color: var(--text, #111); transition: backgr
   content: '';
   position: absolute;
   top: calc(50% - 0.5px);
-  left: calc(50% - 14px);
-  width: 28px;
+  left: calc(50% - 11px);
+  width: 22px;
   height: 1px;
   background: currentColor;
   transform: rotate(45deg);
