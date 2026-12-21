@@ -75,13 +75,13 @@ document.addEventListener('keydown', (event) => {
 matchMedia('(min-width: 769px)').addEventListener('change', (event) => event.matches && setMenu(false))
 
 // BEFORE / AFTER PLANS
-// The wipe plays once when a plan scrolls into view, then the line is the
-// visitor's: drag it, tap the plan, or use the arrow keys.
+// The line glides back and forth while a plan is on screen, until the visitor
+// takes it: drag it, tap the plan, or use the arrow keys. Then it stays put.
 for (const stage of document.querySelectorAll('.plan-stage')) {
   stage.insertAdjacentHTML(
     'beforeend',
     `<input class="plan-range" type="range" min="0" max="100" value="100">
-    <div class="plan-line"><span class="plan-handle"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4.5 3.5 1 7l3.5 3.5M9.5 3.5 13 7l-3.5 3.5"/></svg></span></div>`,
+    <div class="plan-line"></div>`,
   )
   const range = stage.querySelector('.plan-range')
   range.setAttribute('aria-label', stage.dataset.label)
@@ -94,15 +94,20 @@ for (const stage of document.querySelectorAll('.plan-stage')) {
     range.setAttribute('aria-valuetext', `obstoječe ${Math.round(at)} %, novo ${100 - Math.round(at)} %`)
   }
 
+  // One round: pause, reveal the new plan, pause, bring the old one back.
+  const pause = 800
+  const glide = 4000
+  let played = 0
   const play = () => {
-    const start = performance.now()
+    let last = performance.now()
     const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2)
-    const part = (now, from, length) => ease(Math.min(1, Math.max(0, (now - from) / length)))
+    const part = (from) => ease(Math.min(1, Math.max(0, (played - from) / glide)))
     const step = (time) => {
-      const now = time - start
-      // Reveal the whole new plan, pause, then rest in the middle.
-      move(100 - 100 * part(now, 300, 2600) + 50 * part(now, 3300, 1000))
-      frame = now < 4300 ? requestAnimationFrame(step) : 0
+      // A hidden tab gets no frames: go on from where the line was.
+      played = (played + Math.min(100, Math.max(0, time - last))) % (2 * (pause + glide))
+      last = time
+      move(100 - 100 * part(pause) + 100 * part(2 * pause + glide))
+      frame = requestAnimationFrame(step)
     }
     frame = requestAnimationFrame(step)
   }
@@ -112,10 +117,9 @@ for (const stage of document.querySelectorAll('.plan-stage')) {
   } else {
     move(100)
     const seen = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        seen.disconnect()
-        play()
+      (entries) => {
+        cancelAnimationFrame(frame)
+        if (entries.at(-1).intersectionRatio >= 0.5) play()
       },
       { threshold: 0.5 },
     )
@@ -124,6 +128,8 @@ for (const stage of document.querySelectorAll('.plan-stage')) {
       seen.disconnect()
       cancelAnimationFrame(frame)
     }
+    // Keyboard and screen reader users get a line that holds still.
+    range.addEventListener('focus', stage.stopPlay)
   }
 
   const follow = (event) => {
