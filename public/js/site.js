@@ -94,19 +94,17 @@ for (const stage of document.querySelectorAll('.plan-stage')) {
     range.setAttribute('aria-valuetext', `obstoječe ${Math.round(at)} %, novo ${100 - Math.round(at)} %`)
   }
 
-  // One round: pause, reveal the new plan, pause, bring the old one back.
-  const pause = 800
-  const glide = 4000
+  // One round: reveal the new plan, then bring the old one back, at an even
+  // speed and without stopping at the edges.
+  const glide = 3000
   let played = 0
   const play = () => {
     let last = performance.now()
-    const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2)
-    const part = (from) => ease(Math.min(1, Math.max(0, (played - from) / glide)))
     const step = (time) => {
       // A hidden tab gets no frames: go on from where the line was.
-      played = (played + Math.min(100, Math.max(0, time - last))) % (2 * (pause + glide))
+      played = (played + Math.min(100, Math.max(0, time - last))) % (2 * glide)
       last = time
-      move(100 - 100 * part(pause) + 100 * part(2 * pause + glide))
+      move(100 * Math.abs(1 - played / glide))
       frame = requestAnimationFrame(step)
     }
     frame = requestAnimationFrame(step)
