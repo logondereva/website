@@ -248,7 +248,7 @@ body { background: var(--bg, #fff); color: var(--text, #111); transition: backgr
   transform: translateX(100%);
   /* Hidden while closed, so the keyboard and screen readers skip it. */
   visibility: hidden;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0.3s;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0.3s, background 0.4s, border-color 0.4s;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -276,6 +276,12 @@ body { background: var(--bg, #fff); color: var(--text, #111); transition: backgr
 }
 .mob-nav a:hover { color: #111; }
 .dark .mob-nav a:hover { color: var(--text); }
+
+.mob-nav .theme-toggle {
+  width: 44px;
+  height: 44px;
+  margin: 14px 0 0 -14px;
+}
 
 /* The menu button's two lines, crossed, in the same place. They replace the ✕
    in the HTML, which shows only without this file. */

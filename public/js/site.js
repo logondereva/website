@@ -7,13 +7,14 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)')
 // LIGHT / DARK
 // A short script in each page's <head> applies the remembered choice before
 // the first paint. This keeps the button and other open pages in step.
-const toggle = document.getElementById('theme-toggle')
+const toggles = document.querySelectorAll('.theme-toggle')
 const barColor = document.querySelector('meta[name="theme-color"]')
 
 function applyTheme(dark) {
   root.classList.toggle('dark', dark)
   barColor?.setAttribute('content', dark ? '#1c1c1a' : '#ffffff')
-  toggle.setAttribute('aria-label', dark ? 'Vklopi svetli način' : 'Vklopi temni način')
+  const label = dark ? 'Vklopi svetli način' : 'Vklopi temni način'
+  toggles.forEach((toggle) => toggle.setAttribute('aria-label', label))
 }
 
 function savedTheme() {
@@ -24,13 +25,15 @@ function savedTheme() {
   }
 }
 
-applyTheme(root.classList.contains('dark'))
-toggle.addEventListener('click', () => {
+function toggleTheme() {
   applyTheme(!root.classList.contains('dark'))
   try {
     localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light')
   } catch {}
-})
+}
+
+applyTheme(root.classList.contains('dark'))
+toggles.forEach((toggle) => toggle.addEventListener('click', toggleTheme))
 addEventListener('storage', () => applyTheme(savedTheme()))
 // The Back button can bring a page back as it was before the theme changed.
 addEventListener('pageshow', (event) => event.persisted && applyTheme(savedTheme()))
