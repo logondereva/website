@@ -18,10 +18,12 @@
 /projekti/*/*.svg
   Cache-Control: public, max-age=2592000
 
-# The two hashes allow the short scripts in each page's <head>: the theme script
-# and the speculation rules. Edit one and the browser's console shows its new hash.
+# The three hashes allow the short scripts in each page's <head>: the theme script,
+# the speculation rules, and the Plausible queue stub. Edit one and the browser's
+# console shows its new hash.
+# analytics.climb.si is for Plausible Analytics (script and event endpoint).
 # frame-src is for the toolbar Netlify adds to deploy previews; the site has no frames.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-IPVV2FMI9DPrQb6UDU9G7g1g9qKgmh4EzLSPjlxAVgc=' 'sha256-eQjKiCWul2UAr/SEDJhhvsrSfqWTjNsVZdcBWRDP2uw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://app.netlify.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://analytics.climb.si 'sha256-IPVV2FMI9DPrQb6UDU9G7g1g9qKgmh4EzLSPjlxAVgc=' 'sha256-eQjKiCWul2UAr/SEDJhhvsrSfqWTjNsVZdcBWRDP2uw=' 'sha256-/6SBPqW+GW+//4nlXX6Y1nR9dWlh0gsQJ6KK71djH6A='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://analytics.climb.si; frame-src https://app.netlify.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
